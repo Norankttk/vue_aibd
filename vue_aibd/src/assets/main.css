@@ -1,0 +1,190 @@
+/* ========== 全局变量 ========== */
+:root {
+  --primary-color: #FFC107; /* 主黄色 */
+  --primary-dark: #FFA000; /* 深黄色 */
+  --secondary-color: #FFEB3B; /* 浅黄色 */
+  --accent-color: #FF9800; /* 强调橙色 */
+  --light-color: #FFF8E1; /* 浅黄色背景 */
+  --dark-color: #5D4037; /* 深棕色文字 */
+  --border-color: #FFE082; /* 黄色边框 */
+  --nav-color: #FFC107; /* 导航栏黄色 */
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ========== 基础样式 ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+  background-image: url('@/assets/background1.png'); /* 请根据实际路径修改 */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--dark-color);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== 通用容器 ========== */
+.container {
+  max-width: 800px;
+  width: 90%;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 40px;
+  margin: 30px auto;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: var(--transition);
+}
+
+.container:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ========== 通用标题 ========== */
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--dark-color);
+  font-size: 2.2rem;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: var(--primary-color);
+  border-radius: 2px;
+}
+
+/* ========== 通用按钮 ========== */
+.btn {
+  padding: 12px 28px;
+  background-color: var(--primary-dark);
+  color: var(--dark-color);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn::after {
+  content: "→";
+  margin-left: 8px;
+  transition: var(--transition);
+}
+
+.btn:hover::after {
+  transform: translateX(3px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--dark-color);
+  border: 2px solid var(--primary-dark);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 193, 7, 0.1);
+}
+
+/* ========== 加载动画 ========== */
+.loader {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  margin: 20px auto;
+  border: 5px solid var(--border-color);
+  border-bottom-color: var(--primary-dark);
+  border-radius: 50%;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ========== 返回按钮通用样式 ========== */
+.back-button {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: bold;
+  color: #FFC107;
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: color 0.3s;
+}
+
+.back-button:hover {
+  color: #FF9800;
+}
+
+/* ========== 分页通用样式 ========== */
+.pagination {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.pagination a {
+  display: inline-block;
+  padding: 5px 10px;
+  background-color: #FFC107;
+  color: #333;
+  border-radius: 5px;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+.pagination a.active,
+.pagination a:hover {
+  background-color: #FF9800;
+}
+
+/* ========== 响应式适配 ========== */
+@media (max-width: 600px) {
+  .container {
+    padding: 25px;
+    border-radius: 12px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
